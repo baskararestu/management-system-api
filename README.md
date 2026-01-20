@@ -105,24 +105,160 @@ src/
     └── access-control/ # Role-menu permissions
 ```
 
-## API Endpoints
+## API Reference
 
-### Auth
-- `POST /api/v1/auth/login` — Login
-- `POST /api/v1/auth/select-role` — Select role (multi-role users)
-- `GET /api/v1/auth/me` — Get current profile
+### Authentication
 
-### Menus
-- `GET /api/v1/menus/my-menus` — Get menus for current role
-- `GET /api/v1/menus/tree` — Get full menu tree (admin)
-- `POST /api/v1/menus` — Create menu
+#### Login
+`POST /api/v1/auth/login`
+
+**Request:**
+```json
+{
+  "username": "superadmin",
+  "password": "SuperAdmin123!"
+}
+```
+
+**Response:**
+```json
+{
+  "accessToken": "eyJhbGciOi...",
+  "refreshToken": "eyJhbGciOi...",
+  "user": {
+    "id": "uuid-string",
+    "username": "superadmin",
+    "email": "superadmin@example.com"
+  },
+  "roles": [
+    {
+      "id": "role-uuid",
+      "name": "Super Admin"
+    }
+  ],
+  "requiresRoleSelection": false
+}
+```
+
+#### Select Role
+`POST /api/v1/auth/select-role` (Requires Auth)
+
+**Request:**
+```json
+{
+  "roleId": "role-uuid"
+}
+```
+
+#### Get Profile
+`GET /api/v1/auth/me` (Requires Auth)
+
+**Response:**
+```json
+{
+  "id": "user-uuid",
+  "username": "superadmin",
+  "role": {
+    "id": "role-uuid",
+    "name": "Super Admin"
+  }
+}
+```
+
+### Users
+
+#### Create User
+`POST /api/v1/users` (Requires Auth)
+
+**Request:**
+```json
+{
+  "username": "newuser",
+  "email": "user@example.com",
+  "password": "SecurePass123!"
+}
+```
+
+#### Get Users
+`GET /api/v1/users` (Requires Auth)
 
 ### Roles
-- `GET /api/v1/roles` — List roles
-- `POST /api/v1/roles` — Create role
-- `POST /api/v1/roles/assign` — Assign role to user
+
+#### Create Role
+`POST /api/v1/roles` (Requires Super Admin/Admin)
+
+**Request:**
+```json
+{
+  "name": "Manager",
+  "description": "Department Manager"
+}
+```
+
+#### Assign Role
+`POST /api/v1/roles/assign` (Requires Super Admin/Admin)
+
+**Request:**
+```json
+{
+  "userId": "user-uuid",
+  "roleId": "role-uuid",
+  "isDefault": false
+}
+```
+
+### Menus
+
+#### Create Menu
+`POST /api/v1/menus` (Requires Super Admin/Admin)
+
+**Request:**
+```json
+{
+  "code": "DASHBOARD",
+  "title": "Dashboard",
+  "path": "/dashboard",
+  "icon": "dashboard",
+  "orderIndex": 0,
+  "parentId": "optional-parent-uuid"
+}
+```
+
+#### Get My Menus
+`GET /api/v1/menus/my-menus` (Requires Auth)
+
+**Response:**
+```json
+[
+  {
+    "id": "menu-uuid",
+    "title": "Dashboard",
+    "children": []
+  }
+]
+```
 
 ### Access Control
-- `POST /api/v1/access-control/assign` — Assign menu to role
-- `DELETE /api/v1/access-control/revoke` — Revoke access
+
+#### Assign Access
+`POST /api/v1/access-control/assign` (Requires Super Admin/Admin)
+
+**Request:**
+```json
+{
+  "roleId": "role-uuid",
+  "menuId": "menu-uuid"
+}
+```
+
+#### Revoke Access
+`DELETE /api/v1/access-control/revoke` (Requires Super Admin/Admin)
+
+**Request:**
+```json
+{
+  "roleId": "role-uuid",
+  "menuId": "menu-uuid"
+}
+```
 

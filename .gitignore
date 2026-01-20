@@ -1,0 +1,38 @@
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn.lock
+
+# Dist / Build
+dist/
+build/
+coverage/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NestJS specific
+pids
+logs
+*.pid
+*.seed
+*.pid.lock
+
+# Database
+*.sqlite
+*.sqlite-journal

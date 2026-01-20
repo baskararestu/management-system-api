@@ -11,6 +11,25 @@
 - ✅ Role-to-menu access control
 - ✅ Swagger API documentation
 
+## Architecture
+
+High-level system topology using Clean Architecture principles.
+
+![Architecture Diagram](./assets/architecture.png)
+
+## Database Design
+
+Entity Relationship Diagram (ERD) showcasing the self-referencing menu structure.
+
+![ERD Diagram](./assets/erd.png)
+
+## System Flows
+
+### User Request Flow
+How the system handles a user request from start to finish.
+
+![API Flow Diagram](./assets/flow-api.png)
+
 ## Tech Stack
 
 | Component | Technology |
